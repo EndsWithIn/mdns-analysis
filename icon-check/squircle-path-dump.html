@@ -1,0 +1,23 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>figma-squircle path dump</title>
+<pre id="out">loading…</pre>
+<script type="module">
+const out = document.getElementById('out');
+try {
+  const mod = await import('https://esm.sh/figma-squircle@1.1.0');
+  const getSvgPath = mod.getSvgPath || (mod.default && mod.default.getSvgPath);
+  const cases = [];
+  for (const R of [60, 80, 100, 118.79, 130]) {
+    for (const s of [0, 0.3, 0.6, 0.8, 1.0]) {
+      cases.push({ width: 450, height: 450, cornerRadius: R, cornerSmoothing: s,
+                   d: getSvgPath({ width: 450, height: 450, cornerRadius: R, cornerSmoothing: s }) });
+    }
+  }
+  window.__cases = cases;
+  out.textContent = 'ok ' + cases.length;
+} catch (e) {
+  window.__cases = null;
+  out.textContent = 'ERR ' + (e && e.message ? e.message : String(e));
+}
+</script>
